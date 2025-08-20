@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analysis - Rolewize</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .visuallyhidden {
+      border: 0;
+      clip: rect(0 0 0 0);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      width: 1px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1a1a1a;
+      background: #f5f7fa;
+      min-height: 100vh;
+      padding: 0;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      margin: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-container {
+      display: flex;
+      background: #ffffff;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.12),
+                  0 0 0 1px rgba(255, 255, 255, 0.1);
+      height: 90vh;
+      max-height: 700px;
+      min-height: 600px;
+      position: relative;
+    }
+
+    /* Left Side - Visual Section */
+    .visual-section {
+      flex: 0.85;
+      background: linear-gradient(135deg, #233DFF 0%, #1e34d6 50%, #152991 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px 40px 40px;
+    }
+
+    .curve-overlay {
+      position: absolute;
+      top: 0;
+      right: -1px;
+      width: 100px;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .curve-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .visual-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #233DFF 0%, #1e34d6 50%, #152991 100%);
+      z-index: 1;
+    }
+
+    /* Logo (white via mask) */
+.brand-logo{
+  width: 200px;
+  height: 44px;
+  background-color: #fff;                       /* color of the logo */
+  -webkit-mask-image: url("https://resumerolewize.blob.core.windows.net/useravatars/Group%2046%282%29.svg");
+  mask-image: url("https://resumerolewize.blob.core.windows.net/useravatars/Group%2046%282%29.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  margin-bottom: 12px;
+}
+
+/* Fallback <img> if mask-image is unsupported */
+.brand-logo-img{
+  display:block;
+  width: 200px;
+  height:auto;
+  margin: 0 auto 12px; 
+  /* force white */
+  filter: brightness(0) saturate(100%) invert(1) contrast(1.1);
+  margin-bottom:12px;
+}
+
+@media (max-width: 968px){ .brand-logo-img{ width:160px; } }
+@media (max-width: 768px){ .brand-logo-img{ width:140px; } }
+@media (max-width: 480px){ .brand-logo-img{ width:120px; } }
+
+
+/* Responsive sizes */
+@media (max-width: 968px){
+  .brand-logo{ width: 160px; height: 36px; }
+  @supports not (mask-image: url("")){
+    .brand-logo-img{ width:160px; }
+  }
+}
+@media (max-width: 768px){
+  .brand-logo{ width: 140px; height: 32px; }
+  @supports not (mask-image: url("")){
+    .brand-logo-img{ width:140px; }
+  }
+}
+@media (max-width: 480px){
+  .brand-logo{ width: 120px; height: 28px; }
+  @supports not (mask-image: url("")){
+    .brand-logo-img{ width:120px; }
+  }
+}
+
+
+    .visual-section::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { 
+        transform: rotate(0deg) scale(1);
+        opacity: 0.7;
+      }
+      50% { 
+        transform: rotate(180deg) scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    .visual-section::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      animation: breathe 8s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 100px; /* Keep orbs away from curve area */
+      bottom: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: orbit 15s linear infinite;
+    }
+
+    .floating-orb:nth-child(1) {
+      width: 120px;
+      height: 120px;
+      top: 15%;
+      right: 10%;
+      animation-duration: 20s;
+    }
+
+    .floating-orb:nth-child(2) {
+      width: 80px;
+      height: 80px;
+      top: 60%;
+      right: 20%;
+      animation-duration: 25s;
+      animation-direction: reverse;
+    }
+
+    .floating-orb:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      top: 40%;
+      right: 5%;
+      animation-duration: 18s;
+      opacity: 0.6;
+    }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+      to { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+    }
+
+    .visual-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      color: white;
+      max-width: 320px;
+      margin-right: 60px; /* Shift content left to avoid curve */
+    }
+
+    .resume-illustration {
+      width: 260px;
+      height: 320px;
+      position: relative;
+      margin-bottom: 32px;
+      perspective: 1000px;
+    }
+
+    .resume-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: floatStack 8s ease-in-out infinite;
+    }
+
+    @keyframes floatStack {
+      0%, 100% { 
+        transform: rotateY(-8deg) rotateX(5deg) translateY(0px);
+      }
+      33% { 
+        transform: rotateY(0deg) rotateX(-3deg) translateY(-12px);
+      }
+      66% { 
+        transform: rotateY(8deg) rotateX(2deg) translateY(-8px);
+      }
+    }
+
+    .resume-page {
+      position: absolute;
+      width: 220px;
+      height: 280px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .resume-page:hover {
+      transform: translateZ(5px);
+    }
+
+    .resume-page:nth-child(1) {
+      transform: translateZ(0px) translateY(0px);
+      z-index: 3;
+      animation: gentle-float 6s ease-in-out infinite;
+    }
+
+    .resume-page:nth-child(2) {
+      transform: translateZ(-6px) translateY(3px) translateX(3px);
+      z-index: 2;
+      opacity: 0.85;
+      animation: gentle-float 6s ease-in-out infinite 2s;
+    }
+
+    .resume-page:nth-child(3) {
+      transform: translateZ(-12px) translateY(6px) translateX(6px);
+      z-index: 1;
+      opacity: 0.7;
+      animation: gentle-float 6s ease-in-out infinite 4s;
+    }
+
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.02); }
+    }
+
+    .resume-content {
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resume-profile {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #233DFF, #1e34d6);
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      animation: pulse-avatar 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-avatar {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(35, 61, 255, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(35, 61, 255, 0); }
+    }
+
+    .profile-avatar::before {
+      content: '👤';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 20px;
+      filter: brightness(0) invert(1);
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      width: 120px;
+      height: 8px;
+      background: linear-gradient(90deg, #233DFF, #4f56ff);
+      border-radius: 4px;
+      margin-bottom: 6px;
+      animation: shimmer 3s infinite;
+    }
+
+    .profile-title {
+      width: 100px;
+      height: 6px;
+      background: rgba(35, 61, 255, 0.6);
+      border-radius: 3px;
+      animation: shimmer 3s infinite 0.5s;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.7; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(2px); }
+    }
+
+    .resume-sections {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section {
+      position: relative;
+    }
+
+    .section-title {
+      width: 80px;
+      height: 8px;
+      background: linear-gradient(90deg, #233DFF, #667eea);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    .section-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .content-line {
+      height: 6px;
+      background: rgba(35, 61, 255, 0.4);
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-line::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+      animation: scan 3s infinite;
+    }
+
+    @keyframes scan {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .content-line:nth-child(1) { width: 100%; animation-delay: 0s; }
+    .content-line:nth-child(2) { width: 85%; animation-delay: 0.3s; }
+    .content-line:nth-child(3) { width: 92%; animation-delay: 0.6s; }
+    .content-line:nth-child(4) { width: 78%; animation-delay: 0.9s; }
+
+    .skill-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .skill-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-name {
+      width: 50px;
+      height: 4px;
+      background: rgba(35, 61, 255, 0.5);
+      border-radius: 2px;
+    }
+
+    .skill-level {
+      flex: 1;
+      height: 4px;
+      background: rgba(35, 61, 255, 0.2);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-level::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #233DFF, #667eea);
+      border-radius: 2px;
+      animation: fillSkill 4s ease-in-out infinite;
+    }
+
+    .skill-level:nth-child(1)::after { width: 90%; animation-delay: 0s; }
+    .skill-level:nth-child(2)::after { width: 75%; animation-delay: 0.5s; }
+    .skill-level:nth-child(3)::after { width: 85%; animation-delay: 1s; }
+
+    @keyframes fillSkill {
+      0%, 50% { transform: scaleX(0); transform-origin: left; }
+      100% { transform: scaleX(1); transform-origin: left; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+      .ai-badge {
+        position: absolute;
+        top: -18px;
+        right: -18px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 12px 30px rgba(255, 107, 107, 0.4);
+        animation: float 3s ease-in-out infinite;
+        z-index: 10;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .brand-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #e6edff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: title-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes title-glow {
+      0%, 100% { 
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+        transform: translateY(0px);
+      }
+      50% { 
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+        transform: translateY(-2px);
+      }
+    }
+
+    .brand-subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      font-weight: 400;
+      line-height: 1.5;
+      animation: fade-in-up 1s ease-out 0.5s both;
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+    }
+
+    /* Right Side - Form Section */
+    .form-section {
+      flex: 1.1;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    .form-content-wrapper {
+      padding: 50px 40px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-section::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .form-section::-webkit-scrollbar-track {
+      background: #f8f9fa;
+      border-radius: 3px;
+    }
+
+    .form-section::-webkit-scrollbar-thumb {
+      background: #cbd5e0;
+      border-radius: 3px;
+    }
+
+    .form-section::-webkit-scrollbar-thumb:hover {
+      background: #a0aec0;
+    }
+
+    .form-header {
+      margin-bottom: 40px;
+    }
+
+    .form-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 8px;
+    }
+
+    .form-subtitle {
+      color: #718096;
+      font-size: 1rem;
+    }
+
+    .form-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .form-list__row {
+      margin-bottom: 24px;
+      animation: slide-in-right 0.6s ease-out both;
+    }
+
+    .form-list__row:nth-child(1) { animation-delay: 0.1s; }
+    .form-list__row:nth-child(2) { animation-delay: 0.2s; }
+    .form-list__row:nth-child(3) { animation-delay: 0.3s; }
+    .form-list__row:nth-child(4) { animation-delay: 0.4s; }
+    .form-list__row:nth-child(5) { animation-delay: 0.5s; }
+    .form-list__row:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes slide-in-right {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .form-list__row label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: #4a5568;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 16px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #1a202c;
+      background: #ffffff;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: #233DFF;
+      box-shadow: 0 0 0 4px rgba(35, 61, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    input[type="text"]:valid,
+    input[type="email"]:valid,
+    textarea:valid {
+      border-color: #10b981;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .file-upload-area {
+      border: 2px dashed #cbd5e0;
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      background: #f7fafc;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .file-upload-area:hover {
+      border-color: #233DFF;
+      background: #f0f4ff;
+      transform: translateY(-2px);
+    }
+
+    .file-upload-area.dragover {
+      border-color: #233DFF;
+      background: #e6edff;
+      transform: scale(1.02);
+    }
+
+    input[type="file"] {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+    }
+
+    .upload-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #233DFF, #1e34d6);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-icon::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: shine 2s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(200%) translateY(200%) rotate(45deg); }
+    }
+
+    .upload-text {
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .upload-subtext {
+      color: #718096;
+      font-size: 14px;
+    }
+
+    .file-selected {
+      display: none;
+      background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+      border: 2px solid #38b2ac;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 16px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .file-selected.show {
+      display: block;
+    }
+
+    .file-selected-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .file-check {
+      width: 40px;
+      height: 40px;
+      background: #38b2ac;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .file-details {
+      flex: 1;
+    }
+
+    .file-name {
+      font-weight: 600;
+      color: #2d3748;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .file-size {
+      font-size: 14px;
+      color: #4a5568;
+    }
+
+    .submit-button {
+      width: 100%;
+      background: linear-gradient(135deg, #233DFF 0%, #1e34d6 100%);
+      color: white;
+      padding: 18px 32px;
+      border: none;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+      margin-top: 16px;
+    }
+
+    .submit-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(35, 61, 255, 0.3);
+    }
+
+    .submit-button:hover::before {
+      left: 100%;
+    }
+
+    .submit-button:active {
+      transform: translateY(-1px);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(35, 61, 255, 0.1);
+      border-top: 4px solid #233DFF;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    .loading-text {
+      color: #718096;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .error-message {
+      background: linear-gradient(135deg, #fed7d7, #feb2b2);
+      color: #c53030;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+      border: 2px solid #feb2b2;
+      display: none;
+      font-weight: 500;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 968px) {
+      body {
+        align-items: flex-start;
+        padding: 10px 0;
+      }
+
+      .container {
+        margin: 10px;
+      }
+
+      .form-container {
+        flex-direction: column;
+        border-radius: 24px;
+        height: auto;
+        max-height: none;
+        min-height: auto;
+      }
+
+      .visual-section {
+        min-height: 300px;
+        padding: 30px 25px;
+        align-items: center;
+      }
+
+      .visual-content {
+        margin-right: 0;
+      }
+
+      .floating-elements {
+        right: 0;
+      }
+
+      .curve-overlay {
+        display: none;
+      }
+
+      .visual-section::before {
+        background: linear-gradient(135deg, #233DFF 0%, #1e34d6 50%, #152991 100%);
+        border-radius: 24px 24px 0 0;
+      }
+
+      .form-section {
+        overflow-y: visible;
+        height: auto;
+      }
+
+      .form-content-wrapper {
+        padding: 35px 25px;
+      }
+
+      .resume-illustration {
+        width: 180px;
+        height: 220px;
+        margin-bottom: 20px;
+      }
+
+      .resume-page {
+        width: 150px;
+        height: 180px;
+      }
+
+      .brand-title {
+        font-size: 1.6rem;
+      }
+
+      .brand-subtitle {
+        font-size: 0.85rem;
+      }
+
+      .form-title {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+
+      .container {
+        margin: 8px;
+      }
+
+      .visual-section {
+        min-height: 250px;
+        padding: 20px 15px;
+      }
+
+      .resume-illustration {
+        width: 160px;
+        height: 200px;
+        margin-bottom: 16px;
+      }
+
+      .resume-page {
+        width: 130px;
+        height: 160px;
+      }
+
+      .resume-content {
+        padding: 14px;
+      }
+
+      .brand-title {
+        font-size: 1.4rem;
+      }
+
+      .brand-subtitle {
+        font-size: 0.8rem;
+      }
+
+      .ai-badge {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+        top: -12px;
+        right: -12px;
+      }
+
+      .form-section {
+        overflow-y: visible;
+        height: auto;
+      }
+
+      .form-content-wrapper {
+        padding: 25px 15px;
+      }
+
+      .form-title {
+        font-size: 1.2rem;
+      }
+
+      .form-list__row {
+        margin-bottom: 20px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        padding: 14px 12px;
+        font-size: 16px;
+      }
+
+      .upload-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+      }
+
+      .upload-text {
+        font-size: 14px;
+      }
+
+      .file-upload-area {
+        padding: 30px 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        margin: 5px;
+      }
+
+      .form-container {
+        border-radius: 16px;
+      }
+
+      .visual-section {
+        padding: 15px 10px;
+        min-height: 220px;
+      }
+
+      .resume-illustration {
+        width: 140px;
+        height: 180px;
+        margin-bottom: 12px;
+      }
+
+      .resume-page {
+        width: 115px;
+        height: 145px;
+      }
+
+      .brand-title {
+        font-size: 1.2rem;
+      }
+
+      .brand-subtitle {
+        font-size: 0.75rem;
+      }
+
+      .form-content-wrapper {
+        padding: 20px 12px;
+      }
+
+      .form-title {
+        font-size: 1.1rem;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 12px 10px;
+      }
+
+      .file-upload-area {
+        padding: 25px 10px;
+      }
+
+      .upload-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      <!-- Left Side - Visual Section -->
+      <div class="visual-section">
+        <!-- Curved Edge SVG -->
+        <div class="curve-overlay">
+          <svg class="curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M 0,0 Q 30,50 0,100 L 100,100 L 100,0 Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        
+        <div class="floating-elements">
+          <div class="floating-orb"></div>
+          <div class="floating-orb"></div>
+          <div class="floating-orb"></div>
+        </div>
+        <div class="visual-content">
+          <div class="resume-illustration">
+            <div class="ai-badge">🤖</div>
+            <div class="resume-stack">
+              <!-- Front page -->
+              <div class="resume-page">
+                <div class="resume-content">
+                  <div class="resume-profile">
+                    <div class="profile-avatar"></div>
+                    <div class="profile-info">
+                      <div class="profile-name"></div>
+                      <div class="profile-title"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="resume-sections">
+                    <div class="section">
+                      <div class="section-title"></div>
+                      <div class="section-content">
+                        <div class="content-line"></div>
+                        <div class="content-line"></div>
+                        <div class="content-line"></div>
+                      </div>
+                    </div>
+                    
+                    <div class="section">
+                      <div class="section-title"></div>
+                      <div class="section-content">
+                        <div class="content-line"></div>
+                        <div class="content-line"></div>
+                      </div>
+                    </div>
+                    
+                    <div class="section">
+                      <div class="section-title"></div>
+                      <div class="skill-bars">
+                        <div class="skill-bar">
+                          <div class="skill-name"></div>
+                          <div class="skill-level"></div>
+                        </div>
+                        <div class="skill-bar">
+                          <div class="skill-name"></div>
+                          <div class="skill-level"></div>
+                        </div>
+                        <div class="skill-bar">
+                          <div class="skill-name"></div>
+                          <div class="skill-level"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Middle page -->
+              <div class="resume-page">
+                <div class="resume-content">
+                  <div class="resume-profile">
+                    <div class="profile-avatar"></div>
+                    <div class="profile-info">
+                      <div class="profile-name"></div>
+                      <div class="profile-title"></div>
+                    </div>
+                  </div>
+                  <div class="resume-sections">
+                    <div class="section">
+                      <div class="section-title"></div>
+                      <div class="section-content">
+                        <div class="content-line"></div>
+                        <div class="content-line"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Back page -->
+              <div class="resume-page">
+                <div class="resume-content">
+                  <div class="resume-profile">
+                    <div class="profile-avatar"></div>
+                    <div class="profile-info">
+                      <div class="profile-name"></div>
+                      <div class="profile-title"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<img
+  class="brand-logo-img"
+  src="https://resumerolewize.blob.core.windows.net/useravatars/Group%2046%282%29.svg"
+  alt="Rolewize logo"
+/>
+          <p class="brand-subtitle">Transform your resume with AI-powered insights and land your dream job</p>
+        </div>
+      </div>
+
+      <!-- Right Side - Form Section -->
+      <div class="form-section">
+        <div class="form-content-wrapper">
+          <div class="form-header">
+            <h2 class="form-title">Get Your Resume Analysis</h2>
+            <p class="form-subtitle">Upload your resume and get personalized feedback in seconds</p>
+          </div>
+
+          <form id="resumeForm">
+            <ul class="form-list">
+              <li class="form-list__row">
+                <label for="fullName">Full Name</label>
+                <div class="input-group">
+                  <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name" />
+                </div>
+              </li>
+              
+              <li class="form-list__row">
+                <label for="email">Email Address</label>
+                <div class="input-group">
+                  <input type="email" id="email" name="email" required placeholder="your.email@example.com" />
+                </div>
+              </li>
+              
+              <li class="form-list__row">
+                <label for="targetLocation">Target Job Location</label>
+                <div class="input-group">
+                  <input type="text" id="targetLocation" name="targetLocation" required placeholder="e.g., Bengaluru, IN" />
+                </div>
+              </li>
+              
+              <li class="form-list__row">
+                <label for="jobDescription">Job Description</label>
+                <div class="input-group">
+                  <textarea id="jobDescription" name="jobDescription" required placeholder="Paste the complete job description here..."></textarea>
+                </div>
+              </li>
+              
+              <li class="form-list__row">
+                <label for="resume">Resume Upload</label>
+                <div class="file-upload-area" id="fileUploadArea">
+                  <input type="file" id="resume" name="resume" accept=".pdf" required />
+                  <div class="upload-icon">📄</div>
+                  <div class="upload-text">Drop your resume here</div>
+                  <div class="upload-subtext">or click to browse • PDF only, max 10MB</div>
+                </div>
+                <div class="file-selected" id="fileSelected">
+                  <div class="file-selected-content">
+                    <div class="file-check">✓</div>
+                    <div class="file-details">
+                      <div class="file-name" id="fileName"></div>
+                      <div class="file-size" id="fileSize"></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              
+              <li class="form-list__row">
+                <button type="submit" class="submit-button" id="submitBtn">
+                  🚀 Analyze My Resume
+                </button>
+              </li>
+            </ul>
+            
+            <div class="loading" id="loading">
+              <div class="spinner"></div>
+              <div class="loading-text">Analyzing your resume... This may take 30-60 seconds.</div>
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+              <strong>Error:</strong> <span id="errorText"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      const resumeForm = document.getElementById("resumeForm");
+      const fileUploadArea = document.getElementById("fileUploadArea");
+      const fileInput = document.getElementById("resume");
+      const fileSelected = document.getElementById("fileSelected");
+      const fileName = document.getElementById("fileName");
+      const fileSize = document.getElementById("fileSize");
+
+      if (!resumeForm) {
+        console.error("Form not found");
+        return;
+      }
+
+      // File upload interactions
+      fileUploadArea.addEventListener('click', function() {
+        fileInput.click();
+      });
+
+      fileUploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        fileUploadArea.classList.add('dragover');
+      });
+
+      fileUploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        fileUploadArea.classList.remove('dragover');
+      });
+
+      fileUploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        fileUploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          fileInput.files = files;
+          handleFileSelection(files[0]);
+        }
+      });
+
+      fileInput.addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          handleFileSelection(file);
+        }
+      });
+
+      function handleFileSelection(file) {
+        const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
+        fileName.textContent = file.name;
+        fileSize.textContent = sizeInMB + " MB";
+        fileSelected.classList.add('show');
+      }
+
+      resumeForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById("submitBtn");
+        const loading = document.getElementById("loading");
+        const errorMessage = document.getElementById("errorMessage");
+        const errorText = document.getElementById("errorText");
+
+        errorMessage.classList.remove("show");
+
+        const file = fileInput.files[0];
+
+        if (!file) {
+          errorText.textContent = "Please select a PDF file";
+          errorMessage.classList.add("show");
+          return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+          errorText.textContent = "File size must be less than 10MB";
+          errorMessage.classList.add("show");
+          return;
+        }
+
+        submitBtn.style.display = "none";
+        loading.classList.add("show");
+
+        const formData = new FormData();
+        formData.append("fullName", document.getElementById("fullName").value);
+        formData.append("email", document.getElementById("email").value);
+        formData.append("targetLocation", document.getElementById("targetLocation").value);
+        formData.append("jobDescription", document.getElementById("jobDescription").value);
+        formData.append("resume", file);
+
+        fetch("https://rolewize.com/services/webhook/submit-resume", {
+          method: "POST",
+          body: formData
+        })
+        .then(response => {
+          console.log("RAW response:", response);
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.redirectUrl) {
+            if (data.redirectUrl.startsWith("/")) {
+              window.location.href = window.location.origin + data.redirectUrl;
+            } else {
+              window.location.href = data.redirectUrl;
+            }
+          } else {
+            throw new Error("Invalid response from server");
+          }
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          errorText.textContent = "Failed to submit form. Please try again.";
+          errorMessage.classList.add("show");
+          submitBtn.style.display = "block";
+          loading.classList.remove("show");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
